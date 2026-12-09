@@ -1,0 +1,19 @@
+{
+  "experiment": "compact_pca_cross_validation",
+  "components": [
+    4,
+    8
+  ],
+  "training": {
+    "n_layers": 2,
+    "n_qubits": 4,
+    "epochs": 16,
+    "batch_size": 32,
+    "learning_rate": 0.03,
+    "seed": 42
+  },
+  "folds": 5,
+  "reference_experiment": "experiments/compact_pca_training",
+  "preprocessing": "StandardScaler -> PCA -> MinMaxScaler(-pi, pi)",
+  "threshold_selection": "Inner validation balanced accuracy"
+}

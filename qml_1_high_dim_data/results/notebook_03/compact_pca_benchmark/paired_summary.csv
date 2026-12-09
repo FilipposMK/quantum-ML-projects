@@ -1,0 +1,4 @@
+Comparison,Mean BA Difference,Std Difference,PCA Better Folds,Other Better Folds,Tied Folds
+PCA + PQC vs Data Re-uploading,0.14014447884416925,0.06721239903771875,5,0,0
+PCA + PQC vs Compact PCA (4 PCs),0.09509803921568631,0.05444019332493164,5,0,0
+PCA + PQC vs Compact PCA (8 PCs),0.15773993808049536,0.070311561733702,5,0,0

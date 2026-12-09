@@ -1,0 +1,13 @@
+{
+  "Fold": 4,
+  "PCA Components": 8,
+  "Threshold": -0.12,
+  "Best Epoch": 16,
+  "Best Validation MSE": 0.7005960332620134,
+  "Inner Validation Balanced Accuracy": 0.7999194847020934,
+  "Accuracy": 0.7472527472527473,
+  "Balanced Accuracy": 0.7448400412796699,
+  "Malignant Recall": 0.7352941176470589,
+  "Malignant F1": 0.684931506849315,
+  "Runtime (s)": 318.32339689997025
+}

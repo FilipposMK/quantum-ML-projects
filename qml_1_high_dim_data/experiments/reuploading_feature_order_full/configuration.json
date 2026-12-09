@@ -1,0 +1,18 @@
+{
+  "experiment": "feature_ordering_full",
+  "architecture": "original_reuploading",
+  "n_features": 30,
+  "outer_fold": 1,
+  "training": {
+    "n_layers": 8,
+    "n_qubits": 4,
+    "epochs": 16,
+    "batch_size": 32,
+    "learning_rate": 0.03,
+    "seed": 42
+  },
+  "strategies": [
+    "Importance-first",
+    "Importance-last"
+  ]
+}

@@ -1,0 +1,2 @@
+Fold,Threshold,Best Epoch,Accuracy,Balanced Accuracy,Malignant Recall,Malignant F1
+5,-0.38,13,0.9120879120879121,0.9120227038183695,0.9117647058823529,0.8857142857142857

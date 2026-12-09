@@ -1,0 +1,101 @@
+# Experimental methodology
+
+## Shared protocol
+
+All three notebooks use the 30-feature Breast Cancer Wisconsin Diagnostic dataset. Class 0 is malignant and class 1 is benign. The stratified seed-42 split reserves 114 observations for the fixed test evaluation and uses 455 for development. Notebooks 02 and 03 do not evaluate the held-out test set.
+
+Preprocessing and supervised feature ranking are fitted on the fitting partition. Inner validation selects checkpoints and decision thresholds. Outer folds evaluate the selected models. Accuracy, balanced accuracy, malignant recall and malignant F1 are reported. Architecture choices were explored before the final cross-validation comparison, so the estimates do not include a fully nested evaluation of the research process.
+
+## Notebook 01: PCA and quantum classification
+
+Thirty standardized features become four principal components, rescaled to angles on four qubits. The circuit predicts a Pauli-Z expectation, with higher scores indicating malignant observations.
+
+PQC circuits use Y angle embedding, StronglyEntanglingLayers and analytic noiseless simulation, with 12 trainable parameters per layer. Labels map to targets `1 - 2*y`, and training minimizes MSE with Adam.
+
+|Experiment|Fitting / selection / evaluation|Layers|Epochs|Batch|Step size|Decision rule|
+| --- | --- | ---: | ---: | ---: | ---: | --- |
+|Initial demonstration|120 / none / same 120 (development-wide preprocessing)|2|15|16|0.05|Zero|
+|First validation experiment|364 / 91 / same 91|2|30|32|0.03|Zero, then 51 thresholds in [-0.5, 0.5]|
+|Depth study|364 / 91 / same 91|1, 2, 3|20|32|0.03|Zero|
+|Three-layer threshold study|Saved depth checkpoint / 91 / same 91|3|20|32|0.03|101 thresholds in [-0.5, 0.5]|
+|Training seeds|364 / 91 / same 91|3|20|32|0.03|Zero, seeds 7, 21, 42|
+|Five outer folds|291 / 73 / 91 per fold|3|20|32|0.03|201 thresholds in [-1, 1]|
+|Frozen final evaluation|364 / 91 / 114 test|3|20|32|0.03|Selected -0.32|
+
+Except for the initial demonstration, preprocessing is fitted on the fitting samples only. MinMaxScaler clipping remains disabled. Checkpoint selection retains the first minimum validation MSE after running all epochs. This is not early stopping. The demonstration uses separate seed-42 generators for initialization and shuffling. Later training shares a generator, preserving RNG consumption. Its minibatch loss plot also differs from later end-of-epoch full-data losses.
+
+Quantum threshold ties select the first maximum on the grid. Classical scores are negated, thresholds use score midpoints plus endpoints, and ties use the candidate nearest zero. Classical hyperparameter ties retain the first configuration. The main classical selection grids are LR C={0.01,0.1,1,10} and SVM C={0.1,1,10}, gamma={scale,0.01,0.1,1}.
+
+The standard classical baselines train on all 364 outer-training observations with standardized PCA coordinates. The matched default baselines and the main selected classical baselines use the same 291 fitting observations and angle-scaled four-component representation as the PQC. These comparisons are labeled separately in the notebook.
+
+## Notebook 02: Data re-uploading
+
+The 30 raw features are scaled using MinMaxScaler([-pi, pi]) fitted on the fitting subset. No PCA or preliminary standardization is applied. Eight blocks encode four angles each, with two zero angles padding the final block. Each feature is encoded once on the shared four-qubit register. The circuit has 96 trainable rotation parameters and measures Pauli-Z on qubit 0.
+
+The original circuit applies a ring of CNOTs after every block. Each block calls a one-layer StronglyEntanglingLayers template, so its entangling range restarts at one in every block. The sparse circuit applies the same ring after every second block. Feature-order variants use stable descending ANOVA F-score ranking or its reversal, fitted using training labels only. This ranking is distinct from model-specific feature importance.
+
+|Study|Fitting / selection / evaluation|Epochs|Batch|Seeds|Variants|
+| --- | --- | ---: | ---: | --- | --- |
+|Pilot|24 / 12 / same 12, scaler and ranking fitted on 291|2|8|42|Original, sparse and both rankings|
+|Initial full run|291 / 73 / same 73|8|32|42|Original|
+|Main full comparison|291 / 73 / same 73|16|32|42|Original, sparse and both rankings|
+|Training-seed study|291 / 73 / same 73|16|32|7, 21, 42|Original and both rankings|
+|Five-fold study|291 / 73 / 91 per fold|16|32|42|Original and importance-last|
+
+Training uses Adam (step size 0.03), MSE targets `1 - 2*y` and uniform initial weights in [-0.1, 0.1]. Initialization and shuffling share a generator. Selection follows Notebook 01: first minimum validation MSE and first balanced-accuracy maximum over 201 thresholds in [-1, 1]. Threshold equality predicts malignant.
+
+The pilot checks optimization using the larger fitting subset's preprocessing. The architecture and feature-order pilots share the original checkpoint in `reuploading_pilot/`. Full-training and seed studies use the first fold's inner split, sharing seed-42 models. CV refits preprocessing and ranking inside each fitting fold. Saved outer evaluation indices refer to positions within the 455-sample development array. New reproduction outputs store original dataset indices explicitly.
+
+## Notebook 03: PCA-informed compact classification
+
+StandardScaler, PCA and MinMaxScaler([-pi, pi]) produce 4, 6 or 8 angles, fitted on 291 observations. The initial comparison varies component count.
+
+The circuit has four qubits and two trainable blocks. In each block, each wire receives an RY rotation if a component is available, followed by a trainable Rot gate. A directed ring of four CNOT gates follows each block. Four components are encoded only in block 1. Six and eight components add two and four encoding gates in block 2. Missing components add no gates. All models retain both trainable blocks, giving 24 weights with shape `(2, 4, 3)`. Pauli-Z on wire 0 gives the score, with higher scores indicating malignant observations.
+
+|Study|Fitting / selection / evaluation|Components|Epochs|Batch|Seeds|
+| --- | --- | --- | ---: | ---: | --- |
+|Pilot|24 / 12 / same 12, preprocessing fitted on 291|4, 6, 8|2|8|42|
+|Full validation comparison|291 / 73 / same 73|4, 6, 8|16|32|42|
+|Training-seed study|291 / 73 / same 73|4, 6, 8|16|32|7, 21, 42|
+|Five-fold evaluation|291 / 73 / 91 per fold|4, 8|16|32|42|
+
+Training, initialization, checkpoint selection and threshold search follow Notebook 02. Default thresholds are zero.
+
+The pilot is available as a four-decimal summary, without saved weights or full histories. Its first training-loss value is measured after epoch 1. Full-training preprocessing and checkpoints are saved. The seed study reuses the three full-training seed-42 models. CV fold 1 also reuses the full-training four- and eight-component models. Other CV models have local checkpoints and pipelines. Saved outer indices refer to positions in the development partition.
+
+Component selection followed the first-fold exploratory studies. Outer labels do not select a fold's threshold or checkpoint, but the overall process is not fully nested. Notebook 03 does not evaluate the held-out test partition. New CLI seed and CV runs train all requested units in their dated output directory and store original dataset indices.
+
+## Circuit resources and timing
+
+Resource counts use a common RY/RZ/CNOT decomposition, without gate cancellation. Zero-angle padding rotations are included. Parameters count circuit rotation weights, not preprocessing or selected thresholds.
+
+|Circuit|Qubits|Parameters|RY|RZ|CNOT|Total gates|Logical depth|
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+|PCA + PQC|4|36|16|24|12|52|20|
+|Original re-uploading|4|96|64|64|32|160|64|
+|Sparse re-uploading|4|96|64|64|16|144|48|
+|Compact PCA, 4 components|4|24|12|16|8|36|15|
+|Compact PCA, 6 components|4|24|14|16|8|38|16|
+|Compact PCA, 8 components|4|24|16|16|8|40|16|
+
+Mean recorded quantum training time is about 542 seconds for PCA + PQC and 1,274 seconds for original re-uploading. Both timings include per-epoch fitting/validation loss evaluation and exclude preprocessing, threshold selection and outer evaluation. Execution conditions, circuit structures and epoch budgets differ, so the ratio is descriptive rather than an algorithmic speedup claim.
+
+Training seeds were not repeated inside every outer fold. All quantum runs use analytic noiseless classical simulation. The comparison concerns complete pipelines, rather than feature retention alone.
+
+## Loading and verifying saved evidence
+
+`configs/experiment_runs.json` selects the studies. Notebook 01's initial demonstration and first validation experiment have embedded figures only. Other studies include numerical artifacts.
+
+Final preprocessing and logistic regression load from joblib. Quantum circuits use saved configurations and weights. Outputs are checked against saved predictions and metrics are recomputed.
+
+`configs/result_checksums.sha256.json` records the checksums of the published result files. The test suite checks file integrity, all five PCA CV checkpoints, all ten re-uploading and ten compact CV models, compact seed checkpoints, final model predictions, threshold conventions, deterministic training, and experiment persistence and resume behavior.
+
+## Command-line reproduction
+
+The shared runner supports all three notebooks' quantum and classical studies (see [configurations](../configs/README_configs.md)).
+
+Each run stores its settings, software versions and numerical artifacts in a local-time `YYYYMMDD_HHMMSS` folder inside its study directory. Main evaluations use `results/notebook_01/`, `notebook_02/` or `notebook_03/`. Supporting studies use `experiments/`. Existing published files remain directly in their study directories and are selected through the path registry.
+
+Quantum development studies support resume with the same configuration. Completed units are reused after file-integrity checks. Re-uploading and compact PCA also resume evaluation from a completed checkpoint. Interrupted optimization starts again because optimizer-state continuation is not stored. Classical and frozen-final training start new runs. Frozen final training preserves the selected configuration and decision thresholds without evaluating the test set.
+
+All three notebooks load and display saved evidence by default. The standalone analysis command produces tables without Jupyter, including the comparison across all three notebooks. Direct dependency versions are recorded in `requirements-reproducible.txt`, which is not a full transitive or cross-platform environment lock.

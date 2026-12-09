@@ -1,0 +1,2 @@
+Fold,Threshold,Accuracy,Balanced Accuracy,Malignant Recall,Malignant F1
+1,-0.14,0.9340659340659341,0.935500515995872,0.9411764705882353,0.9142857142857143

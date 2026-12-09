@@ -1,0 +1,24 @@
+{
+  "experiment": "reuploading_seed_robustness",
+  "orderings": [
+    "Original",
+    "Importance-first",
+    "Importance-last"
+  ],
+  "seeds": [
+    7,
+    21,
+    42
+  ],
+  "training": {
+    "n_layers": 8,
+    "n_qubits": 4,
+    "epochs": 16,
+    "batch_size": 32,
+    "learning_rate": 0.03,
+    "seed": 42
+  },
+  "training_samples": 291,
+  "validation_samples": 73,
+  "outer_fold": 1
+}

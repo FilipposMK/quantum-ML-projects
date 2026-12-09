@@ -1,0 +1,16 @@
+{
+  "architecture": "sequential_data_reuploading",
+  "n_features": 30,
+  "n_uploads": 8,
+  "training": {
+    "n_layers": 8,
+    "n_qubits": 4,
+    "epochs": 8,
+    "batch_size": 32,
+    "learning_rate": 0.03,
+    "seed": 42
+  },
+  "training_samples": 291,
+  "validation_samples": 73,
+  "outer_fold": 1
+}

@@ -1,0 +1,23 @@
+{
+  "experiment": "compact_pca_pilot",
+  "components": [
+    4,
+    6,
+    8
+  ],
+  "training": {
+    "n_layers": 2,
+    "n_qubits": 4,
+    "epochs": 2,
+    "batch_size": 8,
+    "learning_rate": 0.03,
+    "seed": 42
+  },
+  "pilot_samples": [
+    24,
+    12
+  ],
+  "outer_fold": 1,
+  "summary_decimal_places": 4,
+  "checkpoints_available": false
+}

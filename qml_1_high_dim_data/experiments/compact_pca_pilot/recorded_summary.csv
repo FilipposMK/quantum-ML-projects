@@ -1,0 +1,4 @@
+PCA Components,Initial Training MSE,Final Training MSE,Best Validation MSE,Best Epoch,Runtime (s),Finite Losses
+4,0.6076,0.5628,0.5371,2,3.3440,True
+6,0.7744,0.6893,0.5487,2,3.2930,True
+8,0.8372,0.8091,0.9000,2,3.4578,True

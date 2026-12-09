@@ -1,0 +1,19 @@
+{
+  "experiment": "compact_pca_full_training",
+  "components": [
+    4,
+    6,
+    8
+  ],
+  "training": {
+    "n_layers": 2,
+    "n_qubits": 4,
+    "epochs": 16,
+    "batch_size": 32,
+    "learning_rate": 0.03,
+    "seed": 42
+  },
+  "outer_fold": 1,
+  "training_samples": 291,
+  "validation_samples": 73
+}

@@ -1,0 +1,13 @@
+{
+  "Fold": 4,
+  "Architecture": "Importance-last",
+  "Threshold": -0.22999999999999998,
+  "Best Epoch": 16,
+  "Best Validation MSE": 0.7260515545771992,
+  "Inner Validation Balanced Accuracy": 0.7423510466988728,
+  "Accuracy": 0.7582417582417582,
+  "Balanced Accuracy": 0.7773477812177503,
+  "Malignant Recall": 0.8529411764705882,
+  "Malignant F1": 0.725,
+  "Runtime (s)": 1290.2520514999997
+}

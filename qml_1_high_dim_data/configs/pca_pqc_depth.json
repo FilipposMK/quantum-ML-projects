@@ -1,0 +1,5 @@
+{
+  "experiment": "depth",
+  "depths": [1, 2, 3],
+  "training": {"n_layers": 3, "n_qubits": 4, "epochs": 20, "batch_size": 32, "learning_rate": 0.03, "seed": 42}
+}

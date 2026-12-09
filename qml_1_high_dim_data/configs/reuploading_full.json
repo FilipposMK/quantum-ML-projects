@@ -1,0 +1,24 @@
+{
+  "experiment": "reuploading",
+  "split_seed": 42,
+  "threshold_grid": [
+    -1,
+    1,
+    201
+  ],
+  "study": "full",
+  "variants": [
+    "original",
+    "sparse",
+    "importance_first",
+    "importance_last"
+  ],
+  "training": {
+    "n_layers": 8,
+    "n_qubits": 4,
+    "epochs": 16,
+    "batch_size": 32,
+    "learning_rate": 0.03,
+    "seed": 42
+  }
+}
