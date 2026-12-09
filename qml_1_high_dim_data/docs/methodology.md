@@ -2,7 +2,7 @@
 
 ## Shared protocol
 
-All three notebooks use the 30-feature Breast Cancer Wisconsin Diagnostic dataset. Class 0 is malignant and class 1 is benign. The stratified seed-42 split reserves 114 observations for the fixed test evaluation and uses 455 for development. Notebooks 02 and 03 do not evaluate the held-out test set.
+All four notebooks use the 30-feature Breast Cancer Wisconsin Diagnostic dataset. Class 0 is malignant and class 1 is benign. The stratified seed-42 split reserves 114 observations for the fixed test evaluation and uses 455 for development. Notebooks 02, 03 and 04 do not evaluate the held-out test set.
 
 Preprocessing and supervised feature ranking are fitted on the fitting partition. Inner validation selects checkpoints and decision thresholds. Outer folds evaluate the selected models. Accuracy, balanced accuracy, malignant recall and malignant F1 are reported. Architecture choices were explored before the final cross-validation comparison, so the estimates do not include a fully nested evaluation of the research process.
 
@@ -65,6 +65,20 @@ The pilot is available as a four-decimal summary, without saved weights or full 
 
 Component selection followed the first-fold exploratory studies. Outer labels do not select a fold's threshold or checkpoint, but the overall process is not fully nested. Notebook 03 does not evaluate the held-out test partition. New CLI seed and CV runs train all requested units in their dated output directory and store original dataset indices.
 
+## Notebook 04: Multi-observable readout
+
+Notebook 04 reuses the five frozen three-layer PCA classifiers from Notebook 01. The circuit still has four qubits and 36 quantum weights, with identical encoding and entangling operations. It returns Z expectations on all four wires using analytic simulation.
+
+For each outer fold, the original preprocessing is reconstructed from 291 fitting observations. Two logistic readouts use the same 73 inner-validation observations for calibration: one takes Z0 alone and the other takes Z0-Z3. Both use C=1, L2 regularization, `lbfgs`, 1,000 maximum iterations and the default classification boundary. There is no additional feature scaling or hyperparameter search. Evaluation uses the same 91 outer observations as Notebook 01. The original threshold predictions provide the baseline.
+
+Calibration reuses the observations that selected the quantum checkpoint and original threshold. Fold 1 was inspected before the five-fold comparison. This is a retrospective development analysis, not a fully nested or confirmatory estimate. Notebook 04 adds no held-out test evaluation and does not jointly train quantum weights with the readout.
+
+Fold 1 diagnostics show observable distributions, correlations, logistic coefficients and absolute class-mean differences standardized by the square root of the average class sample variances. These exploratory summaries do not establish complementary predictive information by themselves.
+
+Saved coefficients and intercepts restore classes `[0, 1]`, with a positive logistic score predicting benign. Verification reconstructs all four observables and checks Z0 against Notebook 01, restored predictions against saved predictions, and all reported metrics. The source checkpoint hashes are recorded in the readout configuration. New runs also save fitted preprocessing, classical estimators, frozen weights and original dataset indices.
+
+All Z observables can be estimated from the same computational-basis bitstrings. One measurement setting suffices, but finite-shot uncertainty and processing costs remain. No hardware or finite-shot experiment is reported. Recorded readout time is separate from the original quantum training cost.
+
 ## Circuit resources and timing
 
 Resource counts use a common RY/RZ/CNOT decomposition, without gate cancellation. Zero-angle padding rotations are included. Parameters count circuit rotation weights, not preprocessing or selected thresholds.
@@ -92,10 +106,10 @@ Final preprocessing and logistic regression load from joblib. Quantum circuits u
 
 ## Command-line reproduction
 
-The shared runner supports all three notebooks' quantum and classical studies (see [configurations](../configs/README_configs.md)).
+The shared runner supports all four notebooks' quantum and classical studies (see [configurations](../configs/README_configs.md)).
 
-Each run stores its settings, software versions and numerical artifacts in a local-time `YYYYMMDD_HHMMSS` folder inside its study directory. Main evaluations use `results/notebook_01/`, `notebook_02/` or `notebook_03/`. Supporting studies use `experiments/`. Existing published files remain directly in their study directories and are selected through the path registry.
+Each run stores its settings, software versions and numerical artifacts in a local-time `YYYYMMDD_HHMMSS` folder inside its study directory. Main evaluations use `results/notebook_01/`, `notebook_02/`, `notebook_03/` or `notebook_04/`. Supporting studies use `experiments/`. Existing published files remain directly in their study directories and are selected through the path registry.
 
 Quantum development studies support resume with the same configuration. Completed units are reused after file-integrity checks. Re-uploading and compact PCA also resume evaluation from a completed checkpoint. Interrupted optimization starts again because optimizer-state continuation is not stored. Classical and frozen-final training start new runs. Frozen final training preserves the selected configuration and decision thresholds without evaluating the test set.
 
-All three notebooks load and display saved evidence by default. The standalone analysis command produces tables without Jupyter, including the comparison across all three notebooks. Direct dependency versions are recorded in `requirements-reproducible.txt`, which is not a full transitive or cross-platform environment lock.
+All four notebooks load and display saved evidence by default. The standalone analysis command produces tables without Jupyter, including the three circuit architectures and the frozen-readout comparison. Direct dependency versions are recorded in `requirements-reproducible.txt`, which is not a full transitive or cross-platform environment lock.

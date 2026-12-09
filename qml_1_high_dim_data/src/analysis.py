@@ -90,8 +90,8 @@ def comparison_tables(pca_cv, reupload_cv, classical_cv):
 
 def saved_analysis(root, notebook='all'):
     """Produce tables from selected artifacts. Never fit or write experiment data."""
-    if notebook not in {'01', '02', '03', 'all'}:
-        raise ValueError('Choose notebook 01, 02, 03 or all.')
+    if notebook not in {'01', '02', '03', '04', 'all'}:
+        raise ValueError('Choose notebook 01, 02, 03, 04 or all.')
     root = Path(root)
     paths = experiment_paths(root)
     tables = {}
@@ -149,4 +149,7 @@ def saved_analysis(root, notebook='all'):
         train, _ = outer_folds(X, y)[0]
         _, X_val, _, y_val = inner_split(X[train], y[train])
         verify_compact_training(load_compact_training(paths), X_val, y_val)
+    if notebook in {'04', 'all'}:
+        from readout import readout_analysis
+        tables.update(readout_analysis(paths))
     return tables

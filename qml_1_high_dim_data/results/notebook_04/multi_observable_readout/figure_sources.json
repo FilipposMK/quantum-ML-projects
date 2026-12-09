@@ -1,0 +1,13 @@
+{
+  "studies": {
+    "cross_validation": "results/notebook_01/pca_cross_validation",
+    "classical_model_selection": "results/notebook_01/classical_model_selection",
+    "final_evaluation": "results/notebook_01/final_evaluation",
+    "reuploading_cross_validation": "results/notebook_02/reuploading_cross_validation",
+    "compact_pca_cross_validation": "results/notebook_03/compact_pca_cross_validation",
+    "multi_observable_readout": "results/notebook_04/multi_observable_readout"
+  },
+  "circuits": "src/core.py",
+  "plots": "src/plots.py",
+  "notes": "circuits.png is a block schematic. notebook_NN_circuit.png uses the actual QNodes at device level with angle labels omitted. Long circuits continue across consecutive segments without resetting wires. Notebook 03 shows the eight-component variant. Fold SD is descriptive, not a confidence interval. Runtime is simulator training time."
+}

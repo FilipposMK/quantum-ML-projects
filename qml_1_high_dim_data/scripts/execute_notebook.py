@@ -15,11 +15,12 @@ def result_snapshot(root):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--notebook', choices=['01', '02', '03', 'all'], default='01')
+    parser.add_argument('--notebook', choices=['01', '02', '03', '04', 'all'], default='01')
     parser.add_argument('--working-directory', choices=['root','notebooks'], default='notebooks')
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
-    names = {'01':'01_pca_pqc.ipynb', '02':'02_data_reuploading.ipynb', '03':'03_pca_informed_classifier.ipynb'}
+    names = {'01':'01_pca_pqc.ipynb', '02':'02_data_reuploading.ipynb',
+             '03':'03_pca_informed_classifier.ipynb', '04':'04_multi_observable_readout.ipynb'}
     for key in names if args.notebook == 'all' else [args.notebook]:
         path = root / 'notebooks' / names[key]
         notebook = nbformat.read(path, as_version=4)

@@ -22,6 +22,11 @@ def run_experiment(root, specification, resume=None):
     """
     root = Path(root).resolve()
     kind = specification['experiment']
+    if kind == 'multi_observable_readout':
+        if resume is not None:
+            raise ValueError('Readout studies start a new dated run and do not support resume.')
+        from readout import run_readout_experiment
+        return run_readout_experiment(root, specification)
     if kind == 'compact_pca':
         return run_compact_experiment(root, specification, resume)
     if kind in {'classical', 'frozen_final'}:

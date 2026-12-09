@@ -221,6 +221,63 @@ def held_out_results(metrics):
     return fig
 
 
+def readout_performance(metrics):
+    """Keep the near-tie in balanced accuracy and the recall trade-off visible."""
+    from matplotlib.ticker import PercentFormatter
+    from readout import MODELS
+    labels = ['Z0 threshold', 'LR: Z0', 'LR: Z0-Z3']
+    colors = ['#4878a8', '#e39838', '#529575']
+    fig, axes = plt.subplots(1, 3, figsize=(13, 3.8))
+    for ax, metric in zip(axes[:2], ['Balanced Accuracy', 'Malignant Recall']):
+        for i, model in enumerate(MODELS):
+            values = metrics.loc[metrics['Model'] == model, metric]
+            ax.bar(i, values.mean(), yerr=values.std(), capsize=4, color=colors[i])
+            ax.text(i, .04, f'{values.mean():.2%}', color='white', weight='bold', ha='center', fontsize=9)
+        ax.set(xticks=range(3), xticklabels=labels, ylim=(0, 1.05), title=metric)
+        ax.tick_params(axis='x', labelrotation=15)
+    for name, label, color in zip(MODELS, labels, colors):
+        frame = metrics.loc[metrics['Model'] == name].sort_values('Fold')
+        axes[2].plot(frame['Fold'], frame['Balanced Accuracy'], marker='o', label=label, color=color)
+    axes[2].set(xticks=range(1, 6), xlabel='Outer fold', ylim=(.75, 1.02), title='Matched-fold balanced accuracy')
+    axes[2].legend(fontsize=8, loc='lower left')
+    for ax in axes:
+        ax.yaxis.set_major_formatter(PercentFormatter(1))
+        ax.grid(axis='y', alpha=.2)
+    fig.suptitle('Notebook 04: frozen circuit, three readout rules (means and fold SD)', weight='bold')
+    fig.tight_layout()
+    return fig
+
+
+def observable_distributions(features, labels):
+    fig, axes = plt.subplots(1, 4, figsize=(12, 3), sharex=True)
+    for wire, ax in enumerate(axes):
+        for value, name in [(0, 'Malignant'), (1, 'Benign')]:
+            ax.hist(features[labels == value, wire], bins=np.linspace(-1, 1, 16),
+                    alpha=.6, density=True, label=name)
+        ax.set(title=f'Z{wire}', xlabel='Expectation value', xlim=(-1, 1))
+    axes[0].set_ylabel('Density')
+    axes[-1].legend(fontsize=8)
+    fig.suptitle('Fold 1: inner-validation observables')
+    fig.tight_layout()
+    return fig
+
+
+def observable_diagnostics(correlations, coefficients):
+    fig, axes = plt.subplots(1, 2, figsize=(9, 3.5))
+    image = axes[0].imshow(correlations, vmin=-1, vmax=1, cmap='coolwarm')
+    axes[0].set(xticks=range(4), xticklabels=correlations.columns,
+                yticks=range(4), yticklabels=correlations.index, title='Fold 1 validation correlations')
+    for i in range(4):
+        for j in range(4):
+            axes[0].text(j, i, f'{correlations.iloc[i, j]:.2f}', ha='center', va='center')
+    fig.colorbar(image, ax=axes[0])
+    axes[1].bar(coefficients['Observable'], coefficients['Multi-observable LR'])
+    axes[1].axhline(0, color='black', lw=1)
+    axes[1].set(title='Fold 1 multi-observable readout', ylabel='Coefficient for the benign-class logit')
+    fig.tight_layout()
+    return fig
+
+
 def gate_level_circuit(circuit, angles, weights, title):
     """Draw the actual QNode, wrapping long circuits without omitting gates."""
     import pennylane as qml

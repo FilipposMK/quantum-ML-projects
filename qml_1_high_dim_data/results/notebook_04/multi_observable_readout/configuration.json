@@ -1,0 +1,26 @@
+{
+  "readout": {
+    "C": 1.0,
+    "solver": "lbfgs",
+    "max_iter": 1000
+  },
+  "classes": [
+    0,
+    1
+  ],
+  "source": "results/notebook_01/pca_cross_validation",
+  "quantum_weights": "frozen",
+  "shots": null,
+  "source_hashes": {
+    "fold_1_model.npz": "abedd6252cf9840e896e532c0cfeb1d13d77bc3b86a3d597df98939b8f286864",
+    "fold_1_evaluation.npz": "6574b35647ee753e9af2d62112d5f6260c650669656c838e7f712c69ba2b7f74",
+    "fold_2_model.npz": "33f74d5dee325647f1137f978e756e14fa98adb40baf62472f84c2b35706148e",
+    "fold_2_evaluation.npz": "93b2179bf80cd07348c9f65c3198f1b5850029d5ee51a68b8a2f172d1bc9edfb",
+    "fold_3_model.npz": "fe84c034f1c30d36c96ab11fe980015e1c44c543e912ba172181fc2c1c7cff87",
+    "fold_3_evaluation.npz": "ec70e2fef176504a2c1878039b1eff63acc441b826e657cd4538bd65acf42b65",
+    "fold_4_model.npz": "618f05d120fe3abd516975c0e4afb0f00e8e2b82dda3dd3b5f9c8565664e762b",
+    "fold_4_evaluation.npz": "791a5760b54da879b57b2d371cc0f3961b41bb623fcc4ccb5e44badd914c4cc1",
+    "fold_5_model.npz": "391433618d540114a6e5f2a3b4b3037338568bbd2b1cb93a65715c497625eb63",
+    "fold_5_evaluation.npz": "5dd89431dababe4d4481ea99f75eaceb515c847ad5253adc6f27c555d61fa114"
+  }
+}

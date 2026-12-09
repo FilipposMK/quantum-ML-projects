@@ -24,5 +24,5 @@ On 114 observations reserved from development, the PQC reaches **88.79%** balanc
 
 CSV files contain metrics. NPZ files hold weights or predictions. The joblib bundle contains fitted preprocessing and logistic regression. [Confusion matrices](final_evaluation/held_out_confusion_matrices.png) show the individual errors.
 
-[Actual circuit](notebook_01_circuit.png) | [Full notebook](../../notebooks/01_pca_pqc.ipynb) | [Project overview](../../README.md)
+[Actual circuit](../../figures/notebook_01_circuit.png) | [Full notebook](../../notebooks/01_pca_pqc.ipynb) | [Project overview](../../README.md)
 

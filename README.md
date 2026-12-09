@@ -6,7 +6,7 @@ A portfolio of computational projects exploring quantum machine learning through
 
 ## QML-1: High-dimensional classification with four qubits
 
-How can a four-qubit classifier use 30 input features? Three notebooks compare PCA compression, sequential feature encoding and compact PCA-informed circuits on the Breast Cancer Wisconsin Diagnostic dataset.
+How can a four-qubit classifier use 30 input features? Three notebooks compare PCA compression, sequential feature encoding and compact PCA-informed circuits on the Breast Cancer Wisconsin Diagnostic dataset. A fourth investigates multi-observable readout from a frozen classifier.
 
 
 

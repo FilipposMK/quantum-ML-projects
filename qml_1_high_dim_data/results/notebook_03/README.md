@@ -17,5 +17,5 @@ These are development results, not another held-out test evaluation. Runtime is 
 |[Compact cross-validation](compact_pca_cross_validation/)|Ten evaluations for four and eight components, with fold-1 checkpoints shared with full training|
 |[Cross-method benchmark](compact_pca_benchmark/)|Performance, circuit resources, runtime and paired-fold comparisons|
 
-[Actual eight-component circuit](notebook_03_circuit.png) | [Full notebook](../../notebooks/03_pca_informed_classifier.ipynb) | [Project overview](../../README.md)
+[Actual eight-component circuit](../../figures/notebook_03_circuit.png) | [Full notebook](../../notebooks/03_pca_informed_classifier.ipynb) | [Project overview](../../README.md)
 

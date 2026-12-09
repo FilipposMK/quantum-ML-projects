@@ -21,5 +21,6 @@
   "compact_pca_seeds": "experiments/compact_pca_seeds",
   "compact_pca_pilot": "experiments/compact_pca_pilot",
   "compact_pca_cross_validation": "results/notebook_03/compact_pca_cross_validation",
-  "compact_pca_benchmark": "results/notebook_03/compact_pca_benchmark"
+  "compact_pca_benchmark": "results/notebook_03/compact_pca_benchmark",
+  "multi_observable_readout": "results/notebook_04/multi_observable_readout"
 }

@@ -9,7 +9,7 @@ sys.path.insert(0, str(ROOT / 'src'))
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--notebook', choices=['01', '02', '03', 'all'], default='all')
+    parser.add_argument('--notebook', choices=['01', '02', '03', '04', 'all'], default='all')
     parser.add_argument('--export', action='store_true', help='Export tables and figures to a new dated analysis directory.')
     args = parser.parse_args()
     import matplotlib
@@ -42,4 +42,9 @@ if __name__ == '__main__':
             paired_fold_plot(tables['compact_paired_folds'], list(tables['compact_resources'].index))
             plt.savefig(destination / 'compact_folds.png', bbox_inches='tight')
             plt.close('all')
+        if 'readout_folds' in tables:
+            from plots import readout_performance
+            figure = readout_performance(tables['readout_folds'])
+            figure.savefig(destination / 'readout_comparison.png', dpi=160, bbox_inches='tight')
+            plt.close(figure)
         print('\nExported to', destination)

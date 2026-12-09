@@ -14,10 +14,12 @@ def study_directory(root, specification):
     kind = specification.get('experiment')
     if 'analysis' in specification:
         notebook = specification['analysis']
-        if notebook not in {'01', '02', '03', 'all'}:
+        if notebook not in {'01', '02', '03', '04', 'all'}:
             raise ValueError('Unknown analysis selection.')
         group = '03' if notebook == 'all' else notebook
         relative = f'results/notebook_{group}/analysis_{notebook}'
+    elif kind == 'multi_observable_readout':
+        relative = 'results/notebook_04/multi_observable_readout'
     elif kind == 'compact_pca':
         relative = {'pilot': 'experiments/compact_pca_pilot',
                     'full': 'experiments/compact_pca_training',

@@ -44,6 +44,23 @@ def make_circuit(n_layers=3, n_qubits=4):
     return circuit
 
 
+def make_multi_observable_circuit(n_layers=3, n_qubits=4):
+    """Use the PCA classifier's state preparation and measure Z on every wire."""
+    if n_layers < 1 or n_qubits < 2:
+        raise ValueError('Positive layer count and at least two qubits required.')
+    device = qml.device('default.qubit', wires=n_qubits, shots=None)
+
+    @qml.qnode(device, interface='autograd', diff_method='backprop')
+    def circuit(x, weights):
+        if tuple(weights.shape) != (n_layers, n_qubits, 3):
+            raise ValueError('Weights do not match the configured circuit.')
+        qml.AngleEmbedding(x, wires=range(n_qubits), rotation='Y')
+        qml.StronglyEntanglingLayers(weights, wires=range(n_qubits))
+        return tuple(qml.expval(qml.PauliZ(wire)) for wire in range(n_qubits))
+
+    return circuit
+
+
 def make_compact_pca_circuit(n_components, n_qubits=4):
     """Encode 4, 6 or 8 components in two four-qubit rotation/CNOT blocks."""
     if n_components not in (4, 6, 8) or n_qubits != 4:

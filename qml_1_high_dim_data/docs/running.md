@@ -26,7 +26,7 @@ python -m unittest discover -s tests -v
 python scripts/execute_notebook.py --notebook all
 ```
 
-Checks cover result-file integrity, saved models, preprocessing and feature orders, threshold conventions, gradients, common-basis resource counts, deterministic training and resume behavior. The second command executes each notebook in a fresh kernel and saves notebook outputs. It checks that result files and directories remain unchanged. Use `--notebook 01`, `--notebook 02` or `--notebook 03` for one notebook, and `--working-directory root` to start the kernel in the project root.
+Checks cover result-file integrity, saved models, preprocessing and feature orders, threshold conventions, gradients, common-basis resource counts, deterministic training and resume behavior. The second command executes each notebook in a fresh kernel and saves notebook outputs. It checks that result files and directories remain unchanged. Use `--notebook 01`, `--notebook 02`, `--notebook 03` or `--notebook 04` for one notebook, and `--working-directory root` to start the kernel in the project root.
 
 ## Optional development experiments
 
@@ -50,7 +50,7 @@ The specification must match. Completed units are reused. Quantum checkpoints us
 
 ## Command-line workflows
 
-The scripts are shared by all three notebooks. Training and numerical analysis live in `src/`, while the notebooks present the methods, figures and interpretation. No Jupyter session is required for training or standalone analysis.
+The scripts are shared by all four notebooks. Training and numerical analysis live in `src/`, while the notebooks present the methods, figures and interpretation. No Jupyter session is required for training or standalone analysis.
 
 |Workflow|Configuration or command|
 | --- | --- |
@@ -75,7 +75,7 @@ python scripts/analyze_results.py --notebook 03
 python scripts/analyze_results.py --notebook all --export
 ```
 
-Standalone analysis prints tables. `--export` also saves tables and comparison figures to `results/notebook_NN/analysis_NN/YYYYMMDD_HHMMSS/`. The `all` selection uses `results/notebook_03/analysis_all/`. Notebook 01 verifies frozen test predictions by inference without refitting or threshold selection. Notebooks 02 and 03 use development results only.
+Standalone analysis prints tables. `--export` also saves tables and comparison figures to `results/notebook_NN/analysis_NN/YYYYMMDD_HHMMSS/`. The `all` selection uses `results/notebook_03/analysis_all/`. Notebook 01 verifies frozen test predictions by inference without refitting or threshold selection. Notebooks 02, 03 and 04 use development results only.
 
 The frozen-final command refits the fixed PQC and logistic regression configuration on the original development fitting split. It preserves the published decision thresholds and does not evaluate the test set. It saves fitted preprocessing and model artifacts separately from the published final result. Classical and frozen-final commands start new runs and do not support `--resume`. The early illustrative figures in Notebook 01 remain presentation assets, without standalone model checkpoints.
 
@@ -89,13 +89,24 @@ Every script accepts `--help`. Notebook execution defaults to `01`, analysis def
 
 For file-by-file explanations, see [source modules](../src/README.md) and [configurations](../configs/README_configs.md).
 
+## Notebook 04: Frozen-circuit readouts
+
+```powershell
+python scripts/execute_notebook.py --notebook 04
+python scripts/analyze_results.py --notebook 04
+python scripts/analyze_results.py --notebook 04 --export
+python scripts/run_experiment.py --config configs/multi_observable_readout.json
+```
+
+The first two commands restore and verify saved evidence without fitting readouts. Analysis exports go to `results/notebook_04/analysis_04/YYYYMMDD_HHMMSS/`. The experiment command fits only classical readouts using the frozen Notebook 01 models, writing a new dated child of `results/notebook_04/multi_observable_readout/`. It saves observable features, coefficients, fitted pipelines, sample indices, metrics and a summary plot. It does not access the held-out test set or support resume. `--notebook all` now includes Notebook 04, while combined exports keep their existing `results/notebook_03/analysis_all/` location.
+
 ## Export presentation figures
 
 ```powershell
 python scripts/export_figures.py --output figures_preview
 ```
 
-This creates ten PNGs and a source record in a new directory, without training or replacing published files. It includes the block schematic, three actual circuit drawings, four notebook result charts and two cross-notebook overviews. See [the figure catalog](../figures/README.md) for their published locations.
+This creates twelve PNGs and a source record in a new directory, without training or replacing published files. It includes the block schematic, four actual circuit drawings, five notebook result charts and two cross-notebook overviews. See [the figure catalog](../figures/README.md) for their published locations.
 
 The repository-root README introduces the portfolio. Each project README presents its own questions, methods and results.
 

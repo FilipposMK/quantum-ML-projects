@@ -1,0 +1,3 @@
+Comparison,Mean Difference,Std Difference,Multi Better Folds,Multi Worse Folds
+Multi vs Original,0.001031991744066052,0.027513396339963248,2,3
+Multi vs Logistic Z0,0.012332301341589313,0.028844123093132217,2,1

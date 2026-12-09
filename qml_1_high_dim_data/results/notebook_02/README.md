@@ -10,5 +10,5 @@ Bars show five-fold means and sample SD. These are development results, with no 
 
 [Cross-validation evidence](reuploading_cross_validation/) contains the ten models and evaluations for two orderings across five folds. [Supporting studies](../../docs/results.md#supporting-studies-experiments) cover pilots, training budgets, sparse entanglement and seed variation.
 
-[Actual eight-block circuit](notebook_02_circuit.png) | [Full notebook](../../notebooks/02_data_reuploading.ipynb) | [Project overview](../../README.md)
+[Actual eight-block circuit](../../figures/notebook_02_circuit.png) | [Full notebook](../../notebooks/02_data_reuploading.ipynb) | [Project overview](../../README.md)
 

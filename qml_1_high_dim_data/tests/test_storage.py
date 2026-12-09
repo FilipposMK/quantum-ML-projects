@@ -26,7 +26,8 @@ class StorageTests(unittest.TestCase):
             'compact_pca_pilot': 'experiments/compact_pca_pilot',
             'compact_pca_full': 'experiments/compact_pca_training',
             'compact_pca_seeds': 'experiments/compact_pca_seeds',
-            'compact_pca_cv': 'results/notebook_03/compact_pca_cross_validation'}
+            'compact_pca_cv': 'results/notebook_03/compact_pca_cross_validation',
+            'multi_observable_readout': 'results/notebook_04/multi_observable_readout'}
         configs = {p.stem for p in (ROOT / 'configs').glob('*.json')
                    if p.name not in {'experiment_runs.json', 'result_checksums.sha256.json'}}
         self.assertEqual(configs, set(expected))
@@ -39,7 +40,7 @@ class StorageTests(unittest.TestCase):
                 self.assertRegex(path.name, r'^\d{8}_\d{6}$')
                 self.assertEqual(json.loads((path / 'specification.json').read_text()), spec)
                 self.assertIn('started_at', json.loads((path / 'versions.json').read_text()))
-            for notebook in ['01', '02', '03', 'all']:
+            for notebook in ['01', '02', '03', '04', 'all']:
                 path = new_run(root, {'analysis': notebook})
                 self.assertEqual(path.parent, root / f'results/notebook_{"03" if notebook == "all" else notebook}/analysis_{notebook}')
             self.assertEqual(artifact_files(root, published_only=True), [])

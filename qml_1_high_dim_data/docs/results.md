@@ -30,6 +30,12 @@ PCA + PQC exceeds both compact models on every matched outer fold. Its mean adva
 
 These are descriptive trade-offs for the tested pipelines, not quantum advantage or hardware speedup claims. Logistic regression reaches 95.66% mean balanced accuracy with SD 0.57 points. Variability is calculated from the five saved folds. Notebooks 02 and 03 add no held-out test results.
 
+## Notebook 04: Multi-observable readout
+
+The four-observable logistic readout reaches **91.95%** mean balanced accuracy, compared with **91.85%** for the original threshold and **90.72%** for logistic Z0. Its mean improvement over the original is **0.10 percentage points**, with two better folds and three worse folds. Its fold SD is **3.56 points**, compared with **1.11 points** for the baseline. Mean malignant recall falls from **91.76%** to **87.06%**.
+
+The comparison suggests no consistent advantage over the original classifier. Relative to logistic Z0, the multi-observable model wins in two folds, loses in one and ties in two. The quantum weights remain frozen. Validation reuse and prior inspection of Fold 1 limit confirmatory interpretation. [Notebook 04's result summary](../results/notebook_04/README.md) shows the comparison directly.
+
 ## Final evaluations: `results/`
 
 |Directory|Contents|
@@ -39,7 +45,8 @@ These are descriptive trade-offs for the tested pipelines, not quantum advantage
 |`notebook_01/final_evaluation`|Fixed final configuration, preprocessing, models, test predictions and accompanying figures|
 |`notebook_02/reuploading_cross_validation`|Ten models and evaluations for original and importance-last orderings across five folds|
 |`notebook_03/compact_pca_cross_validation`|Ten evaluations for four and eight components, with fold-1 models shared with the full-training study|
-|`notebook_03/compact_pca_benchmark`|Performance, common-basis resources, recorded runtime and paired-fold comparisons across all three notebooks|
+|`notebook_03/compact_pca_benchmark`|Performance, common-basis resources, recorded runtime and paired-fold comparisons across Notebooks 01-03|
+| `notebook_04/multi_observable_readout` | Frozen-circuit observable features, logistic coefficients, predictions and five-fold readout comparisons |
 
 Cross-validation is development evidence, distinct from the held-out test. Each study keeps its models, tables and figures together.
 

@@ -35,6 +35,10 @@ Each training configuration runs a distinct part of the study through `python sc
 
 All compact models use four qubits, two trainable blocks and 24 parameters. Full, seed and CV runs use batch size 32 and Adam step size 0.03. New runs save their own fitted pipelines and models after each completed unit. Resume uses the same configuration. These commands do not access the held-out test observations.
 
+## Notebook 04
+
+`multi_observable_readout.json` fits Z0-only and four-observable logistic readouts on the original inner-validation partitions. It restores the five Notebook 01 quantum models without retraining them. C=1, `lbfgs` and 1,000 maximum iterations are fixed. New runs use `results/notebook_04/multi_observable_readout/YYYYMMDD_HHMMSS/` and do not support resume.
+
 ## Saved evidence
 
 `experiment_runs.json` maps study names to project-relative directories used by the notebooks and analysis command. It is a path registry, not a training configuration.
