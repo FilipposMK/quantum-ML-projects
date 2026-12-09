@@ -2,8 +2,6 @@
 
 These modules contain the calculations used by the scripts and notebooks. All Python modules stay directly in `src/`.
 
-
-
 |File|What it does|
 |-|-|
 |`core.py`|Splits the dataset, prepares features, defines the PCA, re-uploading and compact PCA circuits, trains quantum models, selects thresholds and calculates classification metrics and circuit resources.|
@@ -14,9 +12,5 @@ These modules contain the calculations used by the scripts and notebooks. All Py
 |`plots.py`|Draws learning curves, confusion matrices, benchmarks, fold/seed comparisons and overview figures, notebook result charts and actual circuit drawings.|
 |`storage.py`|Chooses the study directory, creates date-and-time run folders, records versions and checks whether a run can be resumed. Lists files for integrity checks.|
 
-
-
-The command-line entry points are in `scripts/`. The notebooks combine these functions with explanations and plots. `configs/experiment\_runs.json` determines which saved studies are displayed, while the training configurations determine what a new run does.
-
-
+The command-line entry points are in `scripts/`. The notebooks combine these functions with explanations and plots. `configs/experiment_runs.json` determines which saved studies are displayed, while the training configurations determine what a new run does.
 

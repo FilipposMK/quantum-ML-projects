@@ -1,0 +1,18 @@
+name: Documentation
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Test documentation checks
+        run: python3 -m unittest discover -s qml_1_high_dim_data/tests -p test_documentation.py -v
+      - name: Check documentation across the repository
+        run: python3 qml_1_high_dim_data/scripts/check_documentation.py

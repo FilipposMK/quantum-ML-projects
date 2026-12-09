@@ -87,7 +87,7 @@ The current published files sit directly inside descriptive study folders. New r
 
 Every script accepts `--help`. Notebook execution defaults to `01`, analysis defaults to `all`, and the default kernel working directory is `notebooks/`. Figure exports include `sources.json` and reject existing directories. `figures_preview/` is ignored by Git.
 
-For file-by-file explanations, see [source modules](../src/README_src.md) and [configurations](../configs/README_configs.md).
+For file-by-file explanations, see [source modules](../src/README.md) and [configurations](../configs/README_configs.md).
 
 ## Export presentation figures
 
@@ -98,3 +98,15 @@ python scripts/export_figures.py --output figures_preview
 This creates ten PNGs and a source record in a new directory, without training or replacing published files. It includes the block schematic, three actual circuit drawings, four notebook result charts and two cross-notebook overviews. See [the figure catalog](../figures/README.md) for their published locations.
 
 The repository-root README introduces the portfolio. Each project README presents its own questions, methods and results.
+
+## Editing documentation
+
+Edit Markdown as source text. Use a separate preview to read the rendered page. Avoid saving project files through Notepad's formatted Markdown view. Reload files from disk after external edits instead of saving an older editor tab over them.
+
+Before committing, check all repository documentation from this project directory:
+
+```powershell
+python scripts/check_documentation.py
+```
+
+This checks escaped file names, image syntax and local link targets without changing files. GitHub also runs it on pushes and pull requests. Mathematical notation and Windows paths retain their valid backslashes.

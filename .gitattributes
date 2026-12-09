@@ -1,0 +1,4 @@
+# Keep documentation and recorded text artifacts identical across platforms.
+*.md text eol=lf
+*.csv text eol=lf
+*.json text eol=lf
