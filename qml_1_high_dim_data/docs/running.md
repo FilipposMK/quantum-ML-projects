@@ -26,7 +26,7 @@ python -m unittest discover -s tests -v
 python scripts/execute_notebook.py --notebook all
 ```
 
-Checks cover result-file integrity, saved models, preprocessing and feature orders, threshold conventions, gradients, common-basis resource counts, deterministic training and resume behavior. The second command executes each notebook in a fresh kernel and saves notebook outputs. It checks that result files and directories remain unchanged. Use `--notebook 01`, `--notebook 02`, `--notebook 03` or `--notebook 04` for one notebook, and `--working-directory root` to start the kernel in the project root.
+Checks cover result-file integrity, saved models, preprocessing and feature orders, threshold conventions, gradients, common-basis resource counts, deterministic training and resume behavior. The second command executes each notebook in a fresh kernel and saves notebook outputs. It checks that result files and directories remain unchanged. Use `--notebook 01`, `--notebook 02`, `--notebook 03`, `--notebook 04` or `--notebook 05` for one notebook, and `--working-directory root` to start the kernel in the project root.
 
 ## Optional development experiments
 
@@ -50,7 +50,7 @@ The specification must match. Completed units are reused. Quantum checkpoints us
 
 ## Command-line workflows
 
-The scripts are shared by all four notebooks. Training and numerical analysis live in `src/`, while the notebooks present the methods, figures and interpretation. No Jupyter session is required for training or standalone analysis.
+The scripts are shared by all five notebooks. Training and numerical analysis live in `src/`, while the notebooks present the methods, figures and interpretation. No Jupyter session is required for training or standalone analysis.
 
 |Workflow|Configuration or command|
 | --- | --- |
@@ -65,6 +65,9 @@ The scripts are shared by all four notebooks. Training and numerical analysis li
 |Notebook 02 seed and fold studies|`reuploading_seeds.json`, `reuploading_cv.json`|
 |Notebook 03 pilot and full comparison|`compact_pca_pilot.json`, `compact_pca_full.json`|
 |Notebook 03 seed and fold studies|`compact_pca_seeds.json`, `compact_pca_cv.json`|
+|Notebook 04 frozen-circuit readouts|`multi_observable_readout.json`|
+|Notebook 05 pilot, full training and seeds|`supervised_compression_pilot.json`, `supervised_compression_full.json`, `supervised_compression_seeds.json`|
+|Notebook 05 quantum CV and classical benchmark|`supervised_compression_cv.json`, `supervised_compression_benchmark.json`|
 |Saved-result tables, fold comparisons and resource counts|`python scripts/analyze_results.py --notebook all`|
 |Complete notebook figures and presentation|`python scripts/execute_notebook.py --notebook all`|
 
@@ -75,7 +78,7 @@ python scripts/analyze_results.py --notebook 03
 python scripts/analyze_results.py --notebook all --export
 ```
 
-Standalone analysis prints tables. `--export` also saves tables and comparison figures to `results/notebook_NN/analysis_NN/YYYYMMDD_HHMMSS/`. The `all` selection uses `results/notebook_03/analysis_all/`. Notebook 01 verifies frozen test predictions by inference without refitting or threshold selection. Notebooks 02, 03 and 04 use development results only.
+Standalone analysis prints tables. `--export` also saves tables and comparison figures to `results/notebook_NN/analysis_NN/YYYYMMDD_HHMMSS/`. The `all` selection uses `results/notebook_03/analysis_all/`. Notebook 01 verifies frozen test predictions by inference without refitting or threshold selection. Notebooks 02-05 use development results only.
 
 The frozen-final command refits the fixed PQC and logistic regression configuration on the original development fitting split. It preserves the published decision thresholds and does not evaluate the test set. It saves fitted preprocessing and model artifacts separately from the published final result. Classical and frozen-final commands start new runs and do not support `--resume`. The early illustrative figures in Notebook 01 remain presentation assets, without standalone model checkpoints.
 
@@ -98,7 +101,23 @@ python scripts/analyze_results.py --notebook 04 --export
 python scripts/run_experiment.py --config configs/multi_observable_readout.json
 ```
 
-The first two commands restore and verify saved evidence without fitting readouts. Analysis exports go to `results/notebook_04/analysis_04/YYYYMMDD_HHMMSS/`. The experiment command fits only classical readouts using the frozen Notebook 01 models, writing a new dated child of `results/notebook_04/multi_observable_readout/`. It saves observable features, coefficients, fitted pipelines, sample indices, metrics and a summary plot. It does not access the held-out test set or support resume. `--notebook all` now includes Notebook 04, while combined exports keep their existing `results/notebook_03/analysis_all/` location.
+The first two commands restore and verify saved evidence without fitting readouts. Analysis exports go to `results/notebook_04/analysis_04/YYYYMMDD_HHMMSS/`. The experiment command fits only classical readouts using the frozen Notebook 01 models, writing a new dated child of `results/notebook_04/multi_observable_readout/`. It saves observable features, coefficients, fitted pipelines, sample indices, metrics and a summary plot. It does not access the held-out test set or support resume. `--notebook all` includes all five notebooks, while combined exports keep their existing `results/notebook_03/analysis_all/` location.
+
+## Notebook 05: Supervised feature compression
+
+```powershell
+python scripts/execute_notebook.py --notebook 05
+python scripts/analyze_results.py --notebook 05
+python scripts/analyze_results.py --notebook 05 --export
+python scripts/run_experiment.py --config configs/supervised_compression_cv.json
+python scripts/run_experiment.py --config configs/supervised_compression_benchmark.json
+```
+
+Notebook execution restores quantum outputs and includes the supporting first-fold studies. Standalone analysis verifies the fold results and prints representation comparisons and supporting diagnostics. Neither command fits classifiers. The classical benchmark loads recorded tables, since its original estimators were not saved.
+
+The CV command trains all 15 quantum models in its own dated run, including fresh PCA and first-fold models. The benchmark command independently fits the 30 classical models and saves pipelines, estimators and predictions. It does not retrain quantum models. Other [configurations](../configs/README_configs.md#notebook-05) reproduce the pilot, full first-fold training and seed study.
+
+New main studies use `results/notebook_05/`, and supporting studies use `experiments/`. All five configurations support `--resume` on matching dated runs. Completed units are checked and reused. An interrupted unit restarts its training. The pilot saves both its 24 optimization indices and the 291 indices used to fit preprocessing. Analysis exports use `results/notebook_05/analysis_05/YYYYMMDD_HHMMSS/`.
 
 ## Export presentation figures
 
@@ -106,7 +125,7 @@ The first two commands restore and verify saved evidence without fitting readout
 python scripts/export_figures.py --output figures_preview
 ```
 
-This creates twelve PNGs and a source record in a new directory, without training or replacing published files. It includes the block schematic, four actual circuit drawings, five notebook result charts and two cross-notebook overviews. See [the figure catalog](../figures/README.md) for their published locations.
+This creates thirteen PNGs and a source record in a new directory, without training or replacing published files. It includes the block schematic, four actual circuit drawings, six notebook result charts and two cross-notebook overviews. See [the figure catalog](../figures/README.md) for their published locations.
 
 The repository-root README introduces the portfolio. Each project README presents its own questions, methods and results.
 

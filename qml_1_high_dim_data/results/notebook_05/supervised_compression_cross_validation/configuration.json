@@ -1,0 +1,31 @@
+{
+  "representations": [
+    "PCA",
+    "PLS",
+    "ANOVA"
+  ],
+  "encoded_dimensions": 4,
+  "split_seed": 42,
+  "training": {
+    "n_layers": 3,
+    "n_qubits": 4,
+    "epochs": 20,
+    "batch_size": 32,
+    "learning_rate": 0.03,
+    "seed": 42
+  },
+  "shots": null,
+  "angle_scaling_clip": false,
+  "held_out_test_evaluated": false,
+  "source_studies": {
+    "cross_validation": "results/notebook_01/pca_cross_validation",
+    "supervised_compression_training": "experiments/supervised_compression_training"
+  },
+  "source_sha256": {
+    "results/notebook_01/pca_cross_validation/fold_1_model.npz": "abedd6252cf9840e896e532c0cfeb1d13d77bc3b86a3d597df98939b8f286864",
+    "results/notebook_01/pca_cross_validation/fold_2_model.npz": "33f74d5dee325647f1137f978e756e14fa98adb40baf62472f84c2b35706148e",
+    "results/notebook_01/pca_cross_validation/fold_3_model.npz": "fe84c034f1c30d36c96ab11fe980015e1c44c543e912ba172181fc2c1c7cff87",
+    "results/notebook_01/pca_cross_validation/fold_4_model.npz": "618f05d120fe3abd516975c0e4afb0f00e8e2b82dda3dd3b5f9c8565664e762b",
+    "results/notebook_01/pca_cross_validation/fold_5_model.npz": "391433618d540114a6e5f2a3b4b3037338568bbd2b1cb93a65715c497625eb63"
+  }
+}

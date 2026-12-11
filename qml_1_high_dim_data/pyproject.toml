@@ -15,4 +15,4 @@ notebook = ["jupyterlab", "ipykernel", "nbformat", "nbclient"]
 
 [tool.setuptools]
 package-dir = {"" = "src"}
-py-modules = ["core", "artifacts", "experiments", "plots", "classical", "analysis", "storage", "readout"]
+py-modules = ["core", "artifacts", "experiments", "plots", "classical", "analysis", "storage", "readout", "compression"]

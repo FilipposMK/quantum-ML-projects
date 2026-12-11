@@ -22,6 +22,9 @@ def run_experiment(root, specification, resume=None):
     """
     root = Path(root).resolve()
     kind = specification['experiment']
+    if kind == 'supervised_compression':
+        from compression import run_compression_experiment
+        return run_compression_experiment(root, specification, resume)
     if kind == 'multi_observable_readout':
         if resume is not None:
             raise ValueError('Readout studies start a new dated run and do not support resume.')

@@ -90,8 +90,8 @@ def comparison_tables(pca_cv, reupload_cv, classical_cv):
 
 def saved_analysis(root, notebook='all'):
     """Produce tables from selected artifacts. Never fit or write experiment data."""
-    if notebook not in {'01', '02', '03', '04', 'all'}:
-        raise ValueError('Choose notebook 01, 02, 03, 04 or all.')
+    if notebook not in {'01', '02', '03', '04', '05', 'all'}:
+        raise ValueError('Choose notebook 01, 02, 03, 04, 05 or all.')
     root = Path(root)
     paths = experiment_paths(root)
     tables = {}
@@ -152,4 +152,13 @@ def saved_analysis(root, notebook='all'):
     if notebook in {'04', 'all'}:
         from readout import readout_analysis
         tables.update(readout_analysis(paths))
+    if notebook in {'05', 'all'}:
+        from compression import compression_analysis, supporting_compression, representation_diagnostics
+        tables.update(compression_analysis(paths))
+        _, seeds = supporting_compression(paths)
+        variance, features, separation = representation_diagnostics(paths)
+        tables.update(compression_seed_metrics=seeds, compression_selected_features=features,
+                      compression_separation=separation,
+                      compression_pca_variance=pd.DataFrame({'Retained variance': [variance]}),
+                      compression_pilot=pd.read_csv(paths['supervised_compression_pilot'] / 'pilot_summary.csv'))
     return tables

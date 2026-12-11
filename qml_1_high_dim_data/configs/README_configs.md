@@ -39,6 +39,18 @@ All compact models use four qubits, two trainable blocks and 24 parameters. Full
 
 `multi_observable_readout.json` fits Z0-only and four-observable logistic readouts on the original inner-validation partitions. It restores the five Notebook 01 quantum models without retraining them. C=1, `lbfgs` and 1,000 maximum iterations are fixed. New runs use `results/notebook_04/multi_observable_readout/YYYYMMDD_HHMMSS/` and do not support resume.
 
+## Notebook 05
+
+| File | Study |
+| --- | --- |
+| `supervised_compression_pilot.json` | Three representations, 30 epochs on 24 fitting and 12 validation observations |
+| `supervised_compression_full.json` | Three representations on the complete first-fold fitting and validation partitions |
+| `supervised_compression_seeds.json` | First-fold training with seeds 7, 21 and 42 |
+| `supervised_compression_cv.json` | All three representations across five outer folds |
+| `supervised_compression_benchmark.json` | Fixed logistic regression and RBF SVM on the same fold-specific representations |
+
+Quantum models use four qubits and 36 parameters. Full, seed and CV studies use 20 epochs and batch size 32. The pilot uses batch size 8. All use Adam step size 0.03. New runs train every requested unit independently, save complete artifacts and support resume. The classical benchmark trains no quantum models. No command evaluates the reserved test set.
+
 ## Saved evidence
 
 `experiment_runs.json` maps study names to project-relative directories used by the notebooks and analysis command. It is a path registry, not a training configuration.

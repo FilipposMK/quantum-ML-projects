@@ -28,9 +28,11 @@ Bar error bars show sample SD across five folds, not confidence intervals. The s
 
 Notebook 04 figure provenance is recorded in [its source record](../results/notebook_04/multi_observable_readout/figure_sources.json).
 
+Notebook 05 uses the same circuit and single Z0 readout as Notebook 01, so it shares that drawing. Its [representation comparison](../results/notebook_05/notebook_05_compression.png) stays with the results, alongside [its source record](../results/notebook_05/figure_sources.json).
+
 ## Regeneration
 
-Run `python scripts/export_figures.py --output figures_preview` from the project directory. It creates all twelve PNGs and `sources.json` in a new directory without replacing published evidence. The source record is also kept in [the benchmark overview](../results/notebook_03/compact_pca_benchmark/overview/sources.json).
+Run `python scripts/export_figures.py --output figures_preview` from the project directory. It creates all thirteen PNGs and `sources.json` in a new directory without replacing published evidence. The source record is also kept in [the benchmark overview](../results/notebook_03/compact_pca_benchmark/overview/sources.json).
 
 When publishing an updated export, keep gate-level circuit images only in `figures/`. Place notebook result charts in `results/notebook_NN/`. Place the other three originals and `sources.json` in the benchmark overview and refresh their copies in `figures/`. Update the published artifact checksums. Experiment-specific plots remain with their studies.
 

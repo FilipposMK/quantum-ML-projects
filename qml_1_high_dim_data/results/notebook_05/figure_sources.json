@@ -1,0 +1,9 @@
+{
+  "studies": {
+    "supervised_compression_cross_validation": "results/notebook_05/supervised_compression_cross_validation",
+    "supervised_compression_benchmark": "results/notebook_05/supervised_compression_benchmark"
+  },
+  "plot": "src/plots.py:compression_performance",
+  "shared_circuit": "figures/notebook_01_circuit.png",
+  "error_bars": "Sample SD across five development folds, not confidence intervals"
+}

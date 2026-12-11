@@ -22,5 +22,10 @@
   "compact_pca_pilot": "experiments/compact_pca_pilot",
   "compact_pca_cross_validation": "results/notebook_03/compact_pca_cross_validation",
   "compact_pca_benchmark": "results/notebook_03/compact_pca_benchmark",
-  "multi_observable_readout": "results/notebook_04/multi_observable_readout"
+  "multi_observable_readout": "results/notebook_04/multi_observable_readout",
+  "supervised_compression_training": "experiments/supervised_compression_training",
+  "supervised_compression_robustness": "experiments/supervised_compression_robustness",
+  "supervised_compression_pilot": "experiments/supervised_compression_pilot",
+  "supervised_compression_cross_validation": "results/notebook_05/supervised_compression_cross_validation",
+  "supervised_compression_benchmark": "results/notebook_05/supervised_compression_benchmark"
 }

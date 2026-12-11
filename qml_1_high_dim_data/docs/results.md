@@ -36,6 +36,12 @@ The four-observable logistic readout reaches **91.95%** mean balanced accuracy, 
 
 The comparison suggests no consistent advantage over the original classifier. Relative to logistic Z0, the multi-observable model wins in two folds, loses in one and ties in two. The quantum weights remain frozen. Validation reuse and prior inspection of Fold 1 limit confirmatory interpretation. [Notebook 04's result summary](../results/notebook_04/README.md) shows the comparison directly.
 
+## Notebook 05: Supervised feature compression
+
+Mean quantum balanced accuracy is **93.20% +/- 1.96%** for ANOVA, **91.90% +/- 2.15%** for PLS and **91.85% +/- 1.11%** for PCA (sample fold SD). ANOVA's paired advantage over PCA is 1.35 percentage points, with three wins, one tie and one loss. Mean malignant recall is 94.12%, 91.18% and 91.76%, respectively.
+
+The classical ranking differs: logistic regression with PLS reaches **96.83% +/- 1.11%**, while ANOVA reduces both classical models' scores relative to PCA. Representation quality therefore depends on the classifier. These exploratory development results do not establish significance or quantum advantage. [Notebook 05's result summary](../results/notebook_05/README.md) links the main chart and saved evidence.
+
 ## Final evaluations: `results/`
 
 |Directory|Contents|
@@ -47,6 +53,8 @@ The comparison suggests no consistent advantage over the original classifier. Re
 |`notebook_03/compact_pca_cross_validation`|Ten evaluations for four and eight components, with fold-1 models shared with the full-training study|
 |`notebook_03/compact_pca_benchmark`|Performance, common-basis resources, recorded runtime and paired-fold comparisons across Notebooks 01-03|
 | `notebook_04/multi_observable_readout` | Frozen-circuit observable features, logistic coefficients, predictions and five-fold readout comparisons |
+|`notebook_05/supervised_compression_cross_validation`|Fifteen quantum evaluations, supervised checkpoints and paired representation comparisons|
+|`notebook_05/supervised_compression_benchmark`|Thirty classical fold results, combined summaries and an artifact-derived project comparison|
 
 Cross-validation is development evidence, distinct from the held-out test. Each study keeps its models, tables and figures together.
 
@@ -69,6 +77,9 @@ Cross-validation is development evidence, distinct from the held-out test. Each 
 |03|`compact_pca_pilot`|Recorded two-epoch pilot summary and configuration|
 |03|`compact_pca_training`|Three full-training models, fitted pipelines, validation outputs and threshold comparisons|
 |03|`compact_pca_seeds`|Six additional seed models and nine-model metrics, sharing seed 42 with full training|
+|05|`supervised_compression_pilot`|Rounded pilot summary, configuration and recorded training curves|
+|05|`supervised_compression_training`|First-fold PLS/ANOVA models, preprocessing and validation comparison with PCA|
+|05|`supervised_compression_robustness`|Six additional seed models and nine-model validation summaries|
 
 The early illustrative experiments in Notebook 01 are preserved as embedded figures, without standalone model checkpoints.
 
@@ -78,4 +89,4 @@ The early illustrative experiments in Notebook 01 are preserved as embedded figu
 
 Published files sit directly in their study directory. New runs use local-time dated children, such as `results/notebook_02/reuploading_cross_validation/20261124_090110/`. See [the running guide](running.md#command-line-workflows) for training and export commands.
 
-Dated runs are ignored by Git and do not change the notebook registry. [Notebook result summaries](../README.md) introduce each notebook. Overview and circuit copies live in `figures/`, with originals beside the results and provenance in `notebook_03/compact_pca_benchmark/overview/`.
+Dated runs are ignored by Git and do not change the notebook registry. [Notebook result summaries](../README.md) introduce each notebook. Circuit drawings live only in `figures/`. Overview copies link to their originals in the Notebook 03 benchmark. Notebook result charts remain beside their results, with source records identifying the underlying studies.

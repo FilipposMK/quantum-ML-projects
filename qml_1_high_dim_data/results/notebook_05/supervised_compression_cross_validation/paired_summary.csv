@@ -1,0 +1,3 @@
+Comparison,Mean BA Difference,Std Difference,Supervised Better Folds,PCA Better Folds,Tied Folds
+PLS vs PCA,0.000567595459236303,0.01713735632346764,2,2,1
+ANOVA vs PCA,0.013519091847265186,0.01604324022804048,3,1,1

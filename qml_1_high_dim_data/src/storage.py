@@ -14,10 +14,16 @@ def study_directory(root, specification):
     kind = specification.get('experiment')
     if 'analysis' in specification:
         notebook = specification['analysis']
-        if notebook not in {'01', '02', '03', '04', 'all'}:
+        if notebook not in {'01', '02', '03', '04', '05', 'all'}:
             raise ValueError('Unknown analysis selection.')
         group = '03' if notebook == 'all' else notebook
         relative = f'results/notebook_{group}/analysis_{notebook}'
+    elif kind == 'supervised_compression':
+        relative = {'pilot': 'experiments/supervised_compression_pilot',
+                    'full': 'experiments/supervised_compression_training',
+                    'seeds': 'experiments/supervised_compression_robustness',
+                    'cross_validation': 'results/notebook_05/supervised_compression_cross_validation',
+                    'benchmark': 'results/notebook_05/supervised_compression_benchmark'}[specification['study']]
     elif kind == 'multi_observable_readout':
         relative = 'results/notebook_04/multi_observable_readout'
     elif kind == 'compact_pca':

@@ -30,3 +30,10 @@ The two-block architecture, comparison of 4, 6 and 8 components, and matched-fol
 This experiment extends Notebook 01's frozen classifiers and uses the shared dataset, PennyLane and circuit-classification references above. It is an empirical readout comparison, not a reproduction of a separate architecture paper.
 
 - [scikit-learn LogisticRegression documentation](https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.LogisticRegression.html). The fixed regularized classical readouts on Z0 and Z0-Z3.
+
+## Notebook 05: Supervised feature compression
+
+The shared dataset and quantum-classifier references apply here. PCA uses the Notebook 01 reference, ANOVA scoring uses the Notebook 02 reference, and logistic regression uses the Notebook 04 reference.
+
+- [scikit-learn PLSRegression documentation](https://scikit-learn.org/stable/modules/generated/sklearn.cross_decomposition.PLSRegression.html). Four supervised X-score components used as classifier inputs.
+- [scikit-learn SelectKBest documentation](https://scikit-learn.org/stable/modules/generated/sklearn.feature_selection.SelectKBest.html). Selection of four original inputs by ANOVA F-statistic.

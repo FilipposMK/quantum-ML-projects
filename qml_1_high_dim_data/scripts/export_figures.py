@@ -20,6 +20,8 @@ if __name__ == '__main__':
     from artifacts import experiment_paths, load_cv, load_reuploading_cv
     from analysis import compact_analysis
     from readout import readout_analysis
+    from compression import compression_analysis
+    from plots import compression_performance
     from plots import (circuit_overview, notebook_results, performance_cost,
                        fold_results, held_out_results, gate_level_circuit, readout_performance)
     paths = experiment_paths(ROOT)
@@ -31,6 +33,7 @@ if __name__ == '__main__':
     reuploading = load_reuploading_cv(paths['reuploading_cross_validation'])
     compact = tables['compact_folds']
     readouts = readout_analysis(paths)
+    compression = compression_analysis(paths)
     figures = {
         'circuits.png': circuit_overview(),
         'notebook_results.png': notebook_results(pca, classical, reuploading, compact),
@@ -48,7 +51,8 @@ if __name__ == '__main__':
             'Compact 4 PCs': compact[compact['PCA Components'] == 4],
             'Compact 8 PCs': compact[compact['PCA Components'] == 8]},
             'Notebook 03: a smaller circuit trades classification performance for cost'),
-        'notebook_04_readout.png': readout_performance(readouts['readout_folds'])}
+        'notebook_04_readout.png': readout_performance(readouts['readout_folds']),
+        'notebook_05_compression.png': compression_performance(compression['compression_benchmark'])}
     for notebook, circuit, features, shape, title in [
         ('01', make_circuit(3), 4, (3, 4, 3), 'Notebook 01: four PCA inputs, three trainable layers'),
         ('02', make_reuploading_circuit(), 30, (8, 4, 3), 'Notebook 02: all eight original-order re-uploading blocks'),
@@ -61,7 +65,8 @@ if __name__ == '__main__':
         plt.close(figure)
     (output / 'sources.json').write_text(json.dumps({
         'studies': {k: v.relative_to(ROOT).as_posix() for k, v in paths.items()
-                    if k in ['cross_validation', 'classical_model_selection', 'final_evaluation', 'reuploading_cross_validation', 'compact_pca_cross_validation', 'multi_observable_readout']},
+                    if k in ['cross_validation', 'classical_model_selection', 'final_evaluation', 'reuploading_cross_validation', 'compact_pca_cross_validation', 'multi_observable_readout',
+                             'supervised_compression_cross_validation', 'supervised_compression_benchmark']},
         'circuits': 'src/core.py', 'plots': 'src/plots.py',
         'notes': 'circuits.png is a block schematic. notebook_NN_circuit.png uses the actual QNodes at device level with angle labels omitted. Long circuits continue across consecutive segments without resetting wires. Notebook 03 shows the eight-component variant. Fold SD is descriptive, not a confidence interval. Runtime is simulator training time.'
     }, indent=2) + '\n', encoding='utf-8')

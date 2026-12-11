@@ -3,6 +3,50 @@ import numpy as np
 import matplotlib.pyplot as plt
 from sklearn.metrics import ConfusionMatrixDisplay
 
+
+def compression_performance(combined):
+    """Show representation effects for quantum and matched classical classifiers."""
+    methods = ['PCA', 'PLS', 'ANOVA']
+    classifiers = ['Quantum PQC', 'Logistic Regression', 'RBF SVM']
+    fig, axes = plt.subplots(1, 2, figsize=(12, 4.5))
+    x = np.arange(3)
+    for i, classifier in enumerate(classifiers):
+        summary = combined[combined['Classifier'] == classifier].groupby('Representation')[
+            'Balanced Accuracy'].agg(['mean', 'std']).reindex(methods)
+        axes[0].bar(x + (i - 1) * .25, 100 * summary['mean'], width=.25,
+                    yerr=100 * summary['std'], capsize=3, label=classifier)
+    quantum = combined[combined['Classifier'] == 'Quantum PQC']
+    for method in methods:
+        rows = quantum[quantum['Representation'] == method].sort_values('Fold')
+        axes[1].plot(rows['Fold'], 100 * rows['Balanced Accuracy'], 'o-', label=method)
+    axes[0].set(xticks=x, xticklabels=methods, ylim=(0, 105),
+                title='Matched classifiers: mean and fold SD', xlabel='Four-dimensional representation')
+    axes[1].set(xticks=range(1, 6), ylim=(85, 100),
+                title='Quantum classifier: individual folds', xlabel='Outer fold')
+    for ax in axes:
+        ax.set_ylabel('Balanced accuracy (%)')
+        ax.grid(axis='y', alpha=.2)
+        ax.legend(fontsize=9, loc='lower left')
+    fig.suptitle('Notebook 05: representation quality depends on the classifier')
+    fig.tight_layout()
+    return fig
+
+
+def compression_seed_plot(seeds):
+    """Display exploratory first-fold validation sensitivity to the training seed."""
+    fig, axes = plt.subplots(1, 2, figsize=(10, 3.8))
+    for method in ['PCA', 'PLS', 'ANOVA']:
+        rows = seeds[seeds['Method'] == method].sort_values('Seed')
+        axes[0].plot(rows['Seed'], rows['Balanced Accuracy'], 'o-', label=method)
+        axes[1].plot(rows['Seed'], rows['Best Validation MSE'], 'o-', label=method)
+    for ax, label in zip(axes, ['Validation balanced accuracy', 'Best validation MSE']):
+        ax.set(xlabel='Training seed', ylabel=label, xticks=[7, 21, 42])
+        ax.grid(alpha=.2)
+        ax.legend()
+    fig.suptitle('First-fold validation only: not an independent generalization estimate')
+    fig.tight_layout()
+    return fig
+
 def loss_curves(models, title):
     fig, axes = plt.subplots(1, 2, figsize=(11, 3.8))
     for name, model in models.items():

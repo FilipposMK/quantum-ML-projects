@@ -6,11 +6,11 @@ A portfolio of computational projects exploring quantum machine learning through
 
 ## QML-1: High-dimensional classification with four qubits
 
-How can a four-qubit classifier use 30 input features? Three notebooks compare PCA compression, sequential feature encoding and compact PCA-informed circuits on the Breast Cancer Wisconsin Diagnostic dataset. A fourth investigates multi-observable readout from a frozen classifier.
+How can a four-qubit classifier use 30 input features? Three notebooks compare PCA compression, sequential feature encoding and compact PCA-informed circuits on the Breast Cancer Wisconsin Diagnostic dataset. A fourth investigates multi-observable readout from a frozen classifier, and a fifth compares PCA with supervised feature compression.
 
 
 
-PCA + PQC achieves the strongest quantum results in this study. A compact circuit reduces recorded training cost, while the classical models achieve higher classification performance.
+ANOVA-selected inputs give the strongest mean quantum result, using the original circuit. A compact circuit reduces recorded training cost, while the classical models achieve higher classification performance.
 
 
 

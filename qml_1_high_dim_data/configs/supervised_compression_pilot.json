@@ -1,0 +1,12 @@
+{
+  "experiment": "supervised_compression",
+  "study": "pilot",
+  "training": {
+    "n_layers": 3,
+    "n_qubits": 4,
+    "epochs": 30,
+    "batch_size": 8,
+    "learning_rate": 0.03,
+    "seed": 42
+  }
+}

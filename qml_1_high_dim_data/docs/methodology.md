@@ -2,7 +2,7 @@
 
 ## Shared protocol
 
-All four notebooks use the 30-feature Breast Cancer Wisconsin Diagnostic dataset. Class 0 is malignant and class 1 is benign. The stratified seed-42 split reserves 114 observations for the fixed test evaluation and uses 455 for development. Notebooks 02, 03 and 04 do not evaluate the held-out test set.
+All five notebooks use the 30-feature Breast Cancer Wisconsin Diagnostic dataset. Class 0 is malignant and class 1 is benign. The stratified seed-42 split reserves 114 observations for the fixed test evaluation and uses 455 for development. Notebooks 02-05 do not evaluate the held-out test set.
 
 Preprocessing and supervised feature ranking are fitted on the fitting partition. Inner validation selects checkpoints and decision thresholds. Outer folds evaluate the selected models. Accuracy, balanced accuracy, malignant recall and malignant F1 are reported. Architecture choices were explored before the final cross-validation comparison, so the estimates do not include a fully nested evaluation of the research process.
 
@@ -79,6 +79,18 @@ Saved coefficients and intercepts restore classes `[0, 1]`, with a positive logi
 
 All Z observables can be estimated from the same computational-basis bitstrings. One measurement setting suffices, but finite-shot uncertainty and processing costs remain. No hardware or finite-shot experiment is reported. Recorded readout time is separate from the original quantum training cost.
 
+## Notebook 05: Supervised feature compression
+
+PCA, partial least squares (PLS) and ANOVA each provide four inputs to the original three-layer, four-qubit circuit. Every pipeline fits a StandardScaler, its representation and an unclipped MinMaxScaler on the 291 inner-training observations. PLS uses `PLSRegression(n_components=4, scale=False)` and passes its transformed X scores to the classifier. ANOVA uses `SelectKBest(f_classif, k=4)`, retaining selected inputs in dataset order. Only PLS and ANOVA use fitting labels.
+
+Quantum training uses 20 epochs, batch size 32, Adam step size 0.03 and seed 42. Checkpoint and threshold selection follow Notebook 01, using 73 inner-validation observations. The same 91 outer observations per fold evaluate all methods. PCA reuses Notebook 01's checkpoints. PLS and ANOVA fold 1 share the full-training checkpoints, while folds 2-5 have separate models.
+
+Supporting experiments include a 30-epoch pilot on 24 fitting and 12 validation observations (batch size 8), and first-fold training with seeds 7, 21 and 42. Pilot preprocessing uses the full inner-training partition before subsampling. Its recorded summary is rounded to four decimals and has no saved checkpoints. Seed comparisons use selected validation scores, not independent generalization estimates.
+
+The classical benchmark fits logistic regression (`C=1`, `lbfgs`, `max_iter=1000`) and RBF SVM (`C=1`, `gamma="scale"`) on the same 291 observations and angle-scaled inputs. Their default decision rules are fixed. These baselines differ from Notebook 01's validation-selected models. Original classical results are stored as tables, while reproduction runs also save fitted estimators and predictions.
+
+The reserved test observations are not evaluated. All comparisons are exploratory, with shared development folds and a single quantum training seed per outer fold. Recorded training time excludes preprocessing, threshold selection and outer evaluation. Quantum gate counts and the single Z0 readout are identical to Notebook 01. New runs save original sample indices, fitted preprocessing, models, predictions and configuration metadata.
+
 ## Circuit resources and timing
 
 Resource counts use a common RY/RZ/CNOT decomposition, without gate cancellation. Zero-angle padding rotations are included. Parameters count circuit rotation weights, not preprocessing or selected thresholds.
@@ -106,10 +118,10 @@ Final preprocessing and logistic regression load from joblib. Quantum circuits u
 
 ## Command-line reproduction
 
-The shared runner supports all four notebooks' quantum and classical studies (see [configurations](../configs/README_configs.md)).
+The shared runner supports all five notebooks' quantum and classical studies (see [configurations](../configs/README_configs.md)).
 
-Each run stores its settings, software versions and numerical artifacts in a local-time `YYYYMMDD_HHMMSS` folder inside its study directory. Main evaluations use `results/notebook_01/`, `notebook_02/`, `notebook_03/` or `notebook_04/`. Supporting studies use `experiments/`. Existing published files remain directly in their study directories and are selected through the path registry.
+Each run stores its settings, software versions and numerical artifacts in a local-time `YYYYMMDD_HHMMSS` folder inside its study directory. Main evaluations use `results/notebook_01/`, `notebook_02/`, `notebook_03/`, `notebook_04/` or `notebook_05/`. Supporting studies use `experiments/`. Existing published files remain directly in their study directories and are selected through the path registry.
 
 Quantum development studies support resume with the same configuration. Completed units are reused after file-integrity checks. Re-uploading and compact PCA also resume evaluation from a completed checkpoint. Interrupted optimization starts again because optimizer-state continuation is not stored. Classical and frozen-final training start new runs. Frozen final training preserves the selected configuration and decision thresholds without evaluating the test set.
 
-All four notebooks load and display saved evidence by default. The standalone analysis command produces tables without Jupyter, including the three circuit architectures and the frozen-readout comparison. Direct dependency versions are recorded in `requirements-reproducible.txt`, which is not a full transitive or cross-platform environment lock.
+All five notebooks load and display saved evidence by default. The standalone analysis command produces tables without Jupyter, including the three circuit architectures the frozen-readout comparison and supervised input compression. Direct dependency versions are recorded in `requirements-reproducible.txt`, which is not a full transitive or cross-platform environment lock.

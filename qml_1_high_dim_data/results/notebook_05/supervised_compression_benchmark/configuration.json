@@ -1,0 +1,17 @@
+{
+  "preprocessing": "Same four-dimensional pipelines and inner-training rows as quantum models",
+  "logistic_regression": {
+    "C": 1.0,
+    "solver": "lbfgs",
+    "max_iter": 1000
+  },
+  "svm": {
+    "C": 1.0,
+    "kernel": "rbf",
+    "gamma": "scale"
+  },
+  "classical_checkpoints_saved": false,
+  "classical_threshold_selection": false,
+  "training_samples_per_fold": 291,
+  "runtime_includes_preprocessing": false
+}
